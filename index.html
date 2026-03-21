@@ -56,6 +56,14 @@
   .card p{color:var(--muted);font-size:.95rem}
   .card .icon{font-size:1.6rem;margin-bottom:12px;display:block}
 
+  /* OS Tabs */
+  .os-tabs{display:flex;justify-content:center;gap:12px;margin-bottom:32px}
+  .os-tab{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 28px;font-size:1rem;font-weight:600;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:border-color .3s,color .3s,background .3s}
+  .os-tab:hover{border-color:var(--accent);color:var(--text)}
+  .os-tab.active{border-color:var(--accent);color:var(--accent);background:var(--accent-glow)}
+  .os-content{display:none}
+  .os-content.active{display:block}
+
   /* Setup accordion */
   .accordion{max-width:700px;margin:0 auto}
   .accordion-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;background:var(--bg2)}
@@ -159,6 +167,14 @@
 <section>
   <div class="container">
     <h2 class="section-title fade-in">Setup <span>Guide</span></h2>
+
+    <div class="os-tabs fade-in">
+      <button class="os-tab active" onclick="switchOS('mac')">🍎 Mac</button>
+      <button class="os-tab" onclick="switchOS('windows')">🪟 Windows</button>
+    </div>
+
+    <!-- Mac Steps -->
+    <div class="os-content active" id="os-mac">
     <div class="accordion fade-in">
 
       <div class="accordion-item">
@@ -257,6 +273,94 @@
       </div>
 
     </div>
+    </div>
+
+    <!-- Windows Steps -->
+    <div class="os-content" id="os-windows">
+    <div class="accordion fade-in">
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          <span>1. Open PowerShell</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Press the <code>Windows key</code>, type <code>PowerShell</code>, right-click <strong>Windows PowerShell</strong> and select <strong>Run as administrator</strong>. Click <strong>Yes</strong> if a popup asks for permission.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          <span>2. Install Git</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Go to <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a> and download the installer.<br><br>
+            Run the installer and accept all defaults (keep clicking <strong>Next</strong>). When it finishes, close and reopen PowerShell, then verify:<br>
+            <code>git --version</code><br>
+            You should see something like <code>git version 2.x.x</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          <span>3. Install Node.js</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Go to <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> and download the <strong>LTS</strong> version (the big green button).<br><br>
+            Run the installer and accept all defaults. When it finishes, close and reopen PowerShell, then verify:<br>
+            <code>node --version</code><br>
+            <code>npm --version</code><br>
+            Both should show version numbers.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          <span>4. Install Claude Code</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <code>npm install -g @anthropic-ai/claude-code</code><br><br>
+            This installs Claude Code globally on your machine.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          <span>5. Log In</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Run <code>claude</code> in PowerShell. It will open a browser window to log in with your Anthropic account. Follow the prompts to authenticate.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          <span>6. Verify Everything Works</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Type <code>claude</code> in PowerShell. You should see the Claude Code interface with a prompt ready for your instructions. Type <code>/exit</code> to leave when you're done testing.
+          </div>
+        </div>
+      </div>
+
+    </div>
+    </div>
   </div>
 </section>
 
@@ -309,6 +413,13 @@
 <section>
   <div class="container">
     <h2 class="section-title fade-in">Terminal <span>Cheat Sheet</span></h2>
+
+    <div class="os-tabs fade-in">
+      <button class="os-tab active" onclick="switchOS('mac-cheat')">🍎 Mac</button>
+      <button class="os-tab" onclick="switchOS('windows-cheat')">🪟 Windows</button>
+    </div>
+
+    <div class="os-content active" id="os-mac-cheat">
     <div class="fade-in">
       <table class="cheat-table">
         <thead>
@@ -326,6 +437,28 @@
           <tr><td>Start a server</td><td>npm start</td></tr>
         </tbody>
       </table>
+    </div>
+    </div>
+
+    <div class="os-content" id="os-windows-cheat">
+    <div class="fade-in">
+      <table class="cheat-table">
+        <thead>
+          <tr><th>What you want</th><th>What to type</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Open Claude Code</td><td>claude</td></tr>
+          <tr><td>Exit Claude Code</td><td>/exit</td></tr>
+          <tr><td>See where you are</td><td>pwd</td></tr>
+          <tr><td>See files here</td><td>dir or ls</td></tr>
+          <tr><td>Go to Desktop</td><td>cd ~\Desktop</td></tr>
+          <tr><td>Cancel something</td><td>Ctrl + C</td></tr>
+          <tr><td>Clear screen</td><td>cls or clear</td></tr>
+          <tr><td>Install a package</td><td>npm install</td></tr>
+          <tr><td>Start a server</td><td>npm start</td></tr>
+        </tbody>
+      </table>
+    </div>
     </div>
   </div>
 </section>
@@ -362,6 +495,14 @@
 </footer>
 
 <script>
+// --- OS Tab Switching ---
+function switchOS(os) {
+  document.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.os-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`#os-${os}`).classList.add('active');
+  event.target.classList.add('active');
+}
+
 // --- Accordion ---
 function toggleAccordion(btn) {
   const item = btn.parentElement;
